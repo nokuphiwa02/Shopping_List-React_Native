@@ -2,6 +2,7 @@ import { View, StyleSheet, ScrollView } from "react-native";
 import Header from "../components/Header";
 import Welcome from "../components/Welcome";
 import SearchBar from "../components/SearchBar";
+import ShoppingStats from "../components/ShoppingStats";
 
 export default function Home() {
   return (
@@ -10,6 +11,7 @@ export default function Home() {
         <Header />
         <Welcome />
         <SearchBar />
+        <ShoppingStats />
       </ScrollView>
     </View>
   );
