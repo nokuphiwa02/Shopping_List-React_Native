@@ -3,6 +3,8 @@ import Header from "../components/Header";
 import Welcome from "../components/Welcome";
 import SearchBar from "../components/SearchBar";
 import ShoppingStats from "../components/ShoppingStats";
+import ShoppingItemCard from "../components/ShoppingItemCard";
+import AddItemButton from "../components/AddItemButton";
 
 export default function Home() {
   return (
@@ -12,6 +14,8 @@ export default function Home() {
         <Welcome />
         <SearchBar />
         <ShoppingStats />
+        <ShoppingItemCard />
+        <AddItemButton onPress={() => console.log("Add item pressed")} />
       </ScrollView>
     </View>
   );
