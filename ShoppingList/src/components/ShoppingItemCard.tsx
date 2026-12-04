@@ -1,16 +1,9 @@
 
-import {
-  View,
-  Text,
-  StyleSheet,
-  TouchableOpacity,
-  Alert,
+import {View,Text,StyleSheet,TouchableOpacity,Alert,
 } from "react-native";
-
 import { Ionicons } from "@expo/vector-icons";
 import { router } from "expo-router";
 import { useDispatch } from "react-redux";
-
 import type { ShoppingItem } from "../redux/types";
 import type { AppDispatch } from "../../store";
 
@@ -90,6 +83,9 @@ export default function ShoppingItemCard({
           <Text style={styles.quantity}>
             Quantity: {item.quantity}
           </Text>
+          <Text style={styles.price}>
+          Price: R{(item.price ?? 0).toFixed(2)}
+        </Text>
         </View>
       </View>
 
@@ -175,6 +171,11 @@ const styles = StyleSheet.create({
     fontSize: 12,
     color: "#957587",
   },
+  price: {
+  fontSize: 12,
+  color: "#C76B91",
+  fontWeight: "600",
+},
 
   actions: {
     flexDirection: "row",
