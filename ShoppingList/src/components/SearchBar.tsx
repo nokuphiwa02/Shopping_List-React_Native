@@ -1,7 +1,16 @@
+
 import { View, TextInput, StyleSheet } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 
-export default function SearchBar() {
+type SearchBarProps = {
+  value: string;
+  onChangeText: (text: string) => void;
+};
+
+export default function SearchBar({
+  value,
+  onChangeText,
+}: SearchBarProps) {
   return (
     <View style={styles.container}>
       <Ionicons
@@ -14,6 +23,8 @@ export default function SearchBar() {
         placeholder="Search your shopping list..."
         placeholderTextColor="#957587"
         style={styles.input}
+        value={value}
+        onChangeText={onChangeText}
       />
     </View>
   );
