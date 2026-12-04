@@ -1,33 +1,55 @@
+
 import { View, Text, StyleSheet } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
+import { useSelector } from "react-redux";
+import type { RootState } from "../../store";
 
 export default function ShoppingStats() {
+  const items = useSelector(
+    (state: RootState) => state.shopping.items
+  );
+
+  const totalItems = items.length;
+
+  const purchasedItems = items.filter(
+    (item) => item.isPurchased
+  ).length;
+
+  const pendingItems = totalItems - purchasedItems;
+
   return (
     <View style={styles.container}>
+      {/* Total Items */}
       <View style={styles.statCard}>
         <View style={styles.iconContainer}>
           <Ionicons name="cart-outline" size={22} color="#C76B91" />
         </View>
 
-        <Text style={styles.number}>12</Text>
+        <Text style={styles.number}>{totalItems}</Text>
         <Text style={styles.label}>Total Items</Text>
       </View>
 
+      {/* Purchased Items */}
       <View style={styles.statCard}>
         <View style={styles.iconContainer}>
-          <Ionicons name="checkmark-circle-outline" size={22} color="#C76B91" />
+          <Ionicons
+            name="checkmark-circle-outline"
+            size={22}
+            color="#C76B91"
+          />
         </View>
 
-        <Text style={styles.number}>5</Text>
+        <Text style={styles.number}>{purchasedItems}</Text>
         <Text style={styles.label}>Purchased</Text>
       </View>
 
+      {/* Pending Items */}
       <View style={styles.statCard}>
         <View style={styles.iconContainer}>
           <Ionicons name="time-outline" size={22} color="#C76B91" />
         </View>
 
-        <Text style={styles.number}>7</Text>
+        <Text style={styles.number}>{pendingItems}</Text>
         <Text style={styles.label}>Pending</Text>
       </View>
     </View>
