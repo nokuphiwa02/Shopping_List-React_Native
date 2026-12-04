@@ -1,10 +1,21 @@
 
 import { useEffect, useState } from "react";
-import { View,Text,TextInput,TouchableOpacity,StyleSheet,Alert,KeyboardAvoidingView,
- Platform,ScrollView,} from "react-native";
+import {
+  View,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  StyleSheet,
+  Alert,
+  KeyboardAvoidingView,
+  Platform,
+  ScrollView,
+} from "react-native";
+
 import { Ionicons } from "@expo/vector-icons";
 import { useLocalSearchParams, router } from "expo-router";
 import { useDispatch, useSelector } from "react-redux";
+
 import type { AppDispatch, RootState } from "../../store";
 import { addItem, updateItem } from "../redux/shoppingSlice";
 
@@ -18,23 +29,26 @@ export default function Action() {
 
   const [name, setName] = useState("");
   const [quantity, setQuantity] = useState("1");
+  const [price, setPrice] = useState("");
 
   const isEditing = Boolean(id);
 
-  // Fill the form when editing an existing item
   useEffect(() => {
     if (item) {
       setName(item.name);
       setQuantity(String(item.quantity));
+      setPrice(String(item.price ?? ""));
     } else {
       setName("");
       setQuantity("1");
+      setPrice("");
     }
   }, [item]);
 
   const handleSave = () => {
     const trimmedName = name.trim();
     const itemQuantity = Number(quantity);
+    const itemPrice = Number(price);
 
     if (!trimmedName) {
       Alert.alert("Missing item name", "Please enter an item name.");
@@ -45,10 +59,16 @@ export default function Action() {
       !Number.isInteger(itemQuantity) ||
       itemQuantity <= 0
     ) {
-      Alert.alert(
-        "Invalid quantity",
-        "Please enter a valid quantity greater than zero."
-      );
+      Alert.alert("Invalid quantity", "Enter a quantity greater than zero.");
+      return;
+    }
+
+    if (
+      price.trim() === "" ||
+      !Number.isFinite(itemPrice) ||
+      itemPrice < 0
+    ) {
+      Alert.alert("Invalid price", "Please enter a valid price.");
       return;
     }
 
@@ -58,10 +78,11 @@ export default function Action() {
           id: item.id,
           name: trimmedName,
           quantity: itemQuantity,
+          price: itemPrice,
         })
       );
     } else {
-      dispatch(addItem(trimmedName, itemQuantity));
+      dispatch(addItem(trimmedName, itemQuantity, itemPrice));
     }
 
     router.back();
@@ -73,7 +94,6 @@ export default function Action() {
       behavior={Platform.OS === "ios" ? "padding" : undefined}
     >
       <ScrollView contentContainerStyle={styles.scrollContent}>
-        {/* Header */}
         <View style={styles.header}>
           <TouchableOpacity
             style={styles.backButton}
@@ -89,7 +109,6 @@ export default function Action() {
           <View style={styles.placeholder} />
         </View>
 
-        {/* Introduction */}
         <View style={styles.intro}>
           <Text style={styles.title}>
             {isEditing ? "Update your item" : "What do you need?"}
@@ -129,7 +148,20 @@ export default function Action() {
           />
         </View>
 
-        {/* Save button */}
+        {/* Price */}
+        <View style={styles.inputGroup}>
+          <Text style={styles.label}>Price (R)</Text>
+
+          <TextInput
+            style={styles.input}
+            placeholder="e.g. 25.99"
+            placeholderTextColor="#B59BA9"
+            value={price}
+            onChangeText={setPrice}
+            keyboardType="decimal-pad"
+          />
+        </View>
+
         <TouchableOpacity
           style={styles.saveButton}
           onPress={handleSave}
