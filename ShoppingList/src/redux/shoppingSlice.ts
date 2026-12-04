@@ -9,7 +9,6 @@ import {
 import type { ShoppingItem } from "./types";
 import { loadShoppingItems } from "./storage";
 
-// Load saved shopping items from AsyncStorage
 export const loadItemsFromStorage = createAsyncThunk(
   "shopping/loadItemsFromStorage",
   async () => {
@@ -36,11 +35,12 @@ const shoppingSlice = createSlice({
         state.items.push(action.payload);
       },
 
-      prepare: (name: string, quantity: number) => ({
+      prepare: (name: string, quantity: number, price: number) => ({
         payload: {
           id: nanoid(),
           name,
           quantity,
+          price,
           isPurchased: false,
         },
       }),
@@ -53,6 +53,7 @@ const shoppingSlice = createSlice({
         id: string;
         name: string;
         quantity: number;
+        price: number;
       }>
     ) => {
       const item = state.items.find(
@@ -62,6 +63,7 @@ const shoppingSlice = createSlice({
       if (item) {
         item.name = action.payload.name;
         item.quantity = action.payload.quantity;
+        item.price = action.payload.price;
       }
     },
 
@@ -72,7 +74,7 @@ const shoppingSlice = createSlice({
       );
     },
 
-    // Mark an item as purchased or not purchased
+    // Mark an item as purchased
     togglePurchased: (state, action: PayloadAction<string>) => {
       const item = state.items.find(
         (item) => item.id === action.payload
@@ -89,7 +91,6 @@ const shoppingSlice = createSlice({
     },
   },
 
-  // Handle asynchronous storage loading
   extraReducers: (builder) => {
     builder.addCase(
       loadItemsFromStorage.fulfilled,
