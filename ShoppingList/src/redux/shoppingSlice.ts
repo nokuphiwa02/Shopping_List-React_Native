@@ -1,6 +1,21 @@
 
-import { createSlice, nanoid, PayloadAction } from "@reduxjs/toolkit";
-import { ShoppingItem } from "./types";
+import {
+  createSlice,
+  createAsyncThunk,
+  nanoid,
+  PayloadAction,
+} from "@reduxjs/toolkit";
+
+import type { ShoppingItem } from "./types";
+import { loadShoppingItems } from "./storage";
+
+// Load saved shopping items from AsyncStorage
+export const loadItemsFromStorage = createAsyncThunk(
+  "shopping/loadItemsFromStorage",
+  async () => {
+    return await loadShoppingItems();
+  }
+);
 
 interface ShoppingState {
   items: ShoppingItem[];
@@ -68,10 +83,20 @@ const shoppingSlice = createSlice({
       }
     },
 
-    // Load saved shopping items
+    // Load shopping items into Redux state
     setItems: (state, action: PayloadAction<ShoppingItem[]>) => {
       state.items = action.payload;
     },
+  },
+
+  // Handle asynchronous storage loading
+  extraReducers: (builder) => {
+    builder.addCase(
+      loadItemsFromStorage.fulfilled,
+      (state, action) => {
+        state.items = action.payload;
+      }
+    );
   },
 });
 
